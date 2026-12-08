@@ -1,16 +1,21 @@
-# API Reference (`https://api.cotutorial.com`)
+# API Reference (`https://api.cotutorial.com`, v0.7.0)
 
-OpenAPI 3.1 schema: `GET https://api.cotutorial.com/openapi.json`
-Heyasa/POA registry: `GET https://api.cotutorial.com/v1/registry`
+- OpenAPI 3.1 schema: `GET https://api.cotutorial.com/openapi.json`
+- Heyasa / `nl-api-llm` registry: `GET https://api.cotutorial.com/v1/registry`
+- Federated catalog (`nl-api`, `a2a`, `mcp`, `gbnf`, `federated`): `GET https://api.cotutorial.com/v1/catalog?format=federated`
+- A2A Agent Card (`protocolVersion: 0.3.0`): `GET https://api.cotutorial.com/.well-known/agent.json`
 
 ## Core Endpoints
 
-- `GET /health` — runtime health and PersonAuth/OQLLM readiness.
+- `GET /health` — runtime health (`version: "0.7.0"`) and PersonAuth/OQLLM readiness.
+- `POST /v1/decide` — System One single-pass typed URI decision (`selected_uri`, `risk_score`, `execution_allowed`, `blocked_by_constraint`, `slots`) over federated cotutorial + Lockerless operations.
+- `POST /a2a` — A2A JSON-RPC 2.0 (`message/send`, `tasks/send`) with DSL, PL/EN natural language, and secret-plane enforcement.
+- `POST /mcp` — Streamable HTTP MCP JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`), including `cotutorial.decide` and `cotutorial.catalog`.
+- `GET /v1/agent-context` — live architecture, 5-mode UriBus taxonomy, build rules, CLI shell help, API registry, and templates.
 - `GET /v1/templates` — built-in hybrid operational templates.
-- `POST /v1/tutorials/plan` — compile template or query into ordered `machine`/`human` DAG + `!` actions.
-- `POST /v1/tutorials/generate` — secret-redacted OQLLM generation (with deterministic template fallback).
-- `POST /v1/tutorials/verify` — evaluate prerequisites and pending human boundaries.
-- `POST /v1/tutorials/analyze` — secret-redacted OQLLM root-cause analysis.
-- `GET /v1/auth/personauth-start` · `GET /v1/auth/personauth-callback` · `GET /v1/auth/me` · `POST /v1/auth/logout` — PersonAuth OAuth 2.1 + PKCE S256 web session flow.
-- `POST /v1/auth/device` · `POST /v1/auth/device/poll` — RFC 8628 CLI device flow proxy.
-- `POST /mcp` — Streamable HTTP MCP JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`).
+- `GET /v1/plans/{id}` — addressable plan in `json`, `markdown`, `shell`, or `uribus_jsonl` (`uritime.urtlog.record/v2`, `?mode=template|plan`).
+- `GET/POST /v1/runs` · `GET/PATCH /v1/runs/{id}` — executed scenario persistence and portal reuse (`user.cotutorial.com/?tab=runs`).
+- `GET/POST /v1/user/tutorials` · `DELETE /v1/user/tutorials/{id}` — PersonAuth-scoped private & shared (`[domain]/[org]/[project]`) user tutorials.
+- `POST /v1/tutorials/plan` · `/v1/tutorials/generate` · `/v1/tutorials/verify` · `/v1/tutorials/analyze` — DAG planning, OQLLM generation, probing, and analysis.
+- `GET /v1/twinerd/connect` · `POST /v1/twinerd/guide-plan` · `/v1/twinerd/clone-plan` · `/v1/twinerd/secret-relay/plan` · `/v1/twinerd/service-share/plan` · `/v1/twinerd/chat` — Twinerd VM noVNC/KVM & Lockerless relay helpers.
+- `GET /v1/auth/personauth-start` · `/v1/auth/personauth-callback` · `/v1/auth/me` · `POST /v1/auth/logout` · `POST /v1/auth/device` · `/v1/auth/device/poll` — PersonAuth OAuth 2.1 + PKCE S256 & RFC 8628 flows.
