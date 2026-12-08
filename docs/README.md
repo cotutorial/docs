@@ -1,3 +1,23 @@
-# Documentation — cotutorial/docs
+# docs.cotutorial.com — Technical Documentation
 
-- [Overview](../README.md)
+**cotutorial** turns operational blockers between human-owned authority boundaries (GitHub App installs, PEM minting, registrar DNS, OAuth browser consent) and automated tooling into resumable, verifiable **Human + AI Hybrid Tutorials** (`cotutorial.tutorial/v1`).
+
+## Contents
+
+- [Architecture: OQLLM Operational Tasks & Co-Tutorial Extensions](architecture/oqllm-operational-tasks.md)
+- [Architecture: Hybrid VM Browser Clone, Lockerless Secret Relay & TellMesh Service Sharing](architecture/hybrid-vm-lockerless-tellmesh-architecture.md)
+- [Architecture: wellmanifest/sorust Python + Rust Kernel](architecture/sorust-binary-architecture.md)
+- [Guide: CLI Installation & PersonAuth Authentication](guides/cli-and-auth.md)
+- [Guide: Twinerd VM noVNC Embedded Browser & AI KVM Demo](guides/twinerd-novnc-kvm-demo.md)
+- [Runbook: Installing willman-integration GitHub App & Lockerless Storage](runbooks/github-app-willman-integration.md)
+- [Runbook: Plesk (prototypowanie.pl) DNS & Let's Encrypt Cutover](runbooks/plesk-dns-tls-cutover.md)
+- [API Reference (api.cotutorial.com)](api/reference.md)
+
+## Quickstart
+
+```bash
+curl -fsSL https://get.cotutorial.com/install.sh | bash
+cotutorial login
+cotutorial doctor
+cotutorial plan github-app-install-lockerless
+```
