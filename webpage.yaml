@@ -1,0 +1,9 @@
+schema: wellmanifest.webpage/v1
+site:
+  name: docs.cotutorial.com
+  repository: cotutorial/docs
+  url: https://docs.cotutorial.com
+  entry: site/index.html
+pages:
+  - path: /index.html
+    entry: site/index.html
