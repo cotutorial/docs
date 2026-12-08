@@ -137,3 +137,11 @@ dist
 
 /.worktrees/
 .subactor/recovery/
+
+# Repository-local worktrees and operational state
+/.subactor/leases/
+/.subactor/sessions/
+/.subactor/recovery/
+/.subactor/receipts/
+/.subactor/cache/
+/.subactor/snapshots/
