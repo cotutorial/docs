@@ -1,4 +1,4 @@
-# API Reference (`https://api.cotutorial.com`, v0.7.0)
+# API Reference (`https://api.cotutorial.com`, v0.9.0)
 
 - OpenAPI 3.1 schema: `GET https://api.cotutorial.com/openapi.json`
 - Heyasa / `nl-api-llm` registry: `GET https://api.cotutorial.com/v1/registry`
@@ -7,10 +7,12 @@
 
 ## Core Endpoints
 
-- `GET /health` — runtime health (`version: "0.7.0"`) and PersonAuth/OQLLM readiness.
+- `GET /health` — runtime health (`version: "0.9.0"`) and PersonAuth/OQLLM readiness.
 - `POST /v1/decide` — System One single-pass typed URI decision (`selected_uri`, `risk_score`, `execution_allowed`, `blocked_by_constraint`, `slots`) over federated cotutorial + Lockerless operations.
-- `POST /a2a` — A2A JSON-RPC 2.0 (`message/send`, `tasks/send`) with DSL, PL/EN natural language, and secret-plane enforcement.
-- `POST /mcp` — Streamable HTTP MCP JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`), including `cotutorial.decide` and `cotutorial.catalog`.
+- `POST /a2a` — A2A JSON-RPC 2.0 (`message/send`, `tasks/send`) with `tutorials.record`, `watch.tick`, `decide.route`, DSL, PL/EN natural language, and secret-plane enforcement.
+- `POST /mcp` — Streamable HTTP MCP JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) exposing `12` tools including `cotutorial.decide`, `cotutorial.record`, `cotutorial.watch`, and `cotutorial.catalog`.
+- `POST /v1/tutorials/record` — Compile Chrome CDP trace arrays into secret-stripped `cotutorial.tutorial/v1` DAGs (`secret_plane_human_boundary`) + UriBus JSONL.
+- `POST /v1/watch/tick` — Evaluate public TLS/HTTP/custom sensors (`SENSOR -> TRIGGER -> PLAN`) with IPv4/IPv6/DNS anti-SSRF blocking for private/loopback targets.
 - `GET /v1/agent-context` — live architecture, 5-mode UriBus taxonomy, build rules, CLI shell help, API registry, and templates.
 - `GET /v1/templates` — built-in hybrid operational templates.
 - `GET /v1/plans/{id}` — addressable plan in `json`, `markdown`, `shell`, or `uribus_jsonl` (`uritime.urtlog.record/v2`, `?mode=template|plan`).
