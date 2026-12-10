@@ -17,7 +17,11 @@
 - `GET /v1/templates` — built-in hybrid operational templates.
 - `GET /v1/plans/{id}` — addressable plan in `json`, `markdown`, `shell`, or `uribus_jsonl` (`uritime.urtlog.record/v2`, `?mode=template|plan`).
 - `GET/POST /v1/runs` · `GET/PATCH /v1/runs/{id}` — executed scenario persistence and portal reuse (`user.cotutorial.com/?tab=runs`).
-- `GET/POST /v1/user/tutorials` · `DELETE /v1/user/tutorials/{id}` — PersonAuth-scoped private & shared (`[domain]/[org]/[project]`) user tutorials.
+- `GET/POST /v1/user/tutorials` · `GET/DELETE /v1/user/tutorials/{id}` — PersonAuth-scoped private & shared (`[domain]/[org]/[project]`) user tutorials.
+- `GET /v1/user/tutorials/{id}` is the document behind `cotutorial registry run <id>` and therefore behind
+  `curl -fsSL https://get.cotutorial.com/install.sh | bash -s -- --run <id>`. The id or slug is URL-encoded; an unknown
+  id returns `404`, a missing or expired bearer token returns `401`. `cotutorial registry list` uses `GET /v1/user/tutorials`
+  to discover runnable ids.
 - `POST /v1/tutorials/plan` · `/v1/tutorials/generate` · `/v1/tutorials/verify` · `/v1/tutorials/analyze` — DAG planning, OQLLM generation, probing, and analysis.
 - `GET /v1/twinerd/connect` · `POST /v1/twinerd/guide-plan` · `/v1/twinerd/clone-plan` · `/v1/twinerd/secret-relay/plan` · `/v1/twinerd/service-share/plan` · `/v1/twinerd/chat` — Twinerd VM noVNC/KVM & Lockerless relay helpers.
 - `GET /v1/auth/personauth-start` · `/v1/auth/personauth-callback` · `/v1/auth/me` · `POST /v1/auth/logout` · `POST /v1/auth/device` · `/v1/auth/device/poll` — PersonAuth OAuth 2.1 + PKCE S256 & RFC 8628 flows.
