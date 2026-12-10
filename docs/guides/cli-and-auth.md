@@ -53,6 +53,16 @@ installer stops with `AUTH-REQUIRED` and the `cotutorial login` instruction.
 After installation the same operations are available directly: `cotutorial registry list` shows the scenarios you can
 run and `cotutorial registry run <scenario-id>` executes one.
 
+A real end-to-end run, using a scenario that ships in the default registry:
+
+```bash
+curl -fsSL https://get.cotutorial.com/install.sh | bash -s -- --run ops-cotutorial-delivery-verify --dry-run
+```
+
+The dry run prints the scenario plan with its steps, Run ID and plan SHA-256, and pauses at any mutating step until
+you add `--yes`. Steps that read `PR`/`TICKET` environment variables expect them to be set; without them the scenario
+fails closed, which is the intended behaviour rather than an installer problem.
+
 ## CLI Authentication (RFC 8628 Device Grant)
 
 ```bash
