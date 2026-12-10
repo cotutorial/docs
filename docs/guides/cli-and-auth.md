@@ -6,7 +6,52 @@
 curl -fsSL https://get.cotutorial.com/install.sh | bash
 ```
 
-The installer verifies `SHA256SUMS`, creates `~/.local/share/cotutorial/venv`, installs `sorust` and `cotutorial` native cp313 wheels, and links `~/.local/bin/cotutorial`.
+The installer verifies `SHA256SUMS`, creates `~/.local/share/cotutorial/venv`, installs `sorust` and `cotutorial` native wheels, and links `~/.local/bin/cotutorial`.
+
+Artifact names, versions and digests are resolved from `https://get.cotutorial.com/releases/manifest.json` for the
+running interpreter (`cp313` on Python 3.13) and architecture (`linux_x86_64`, `linux_aarch64`), so a missing release or
+a foreign platform fails closed instead of installing an incompatible wheel.
+
+## Install and Run a Registry Scenario
+
+The installer can hand the freshly installed CLI straight into a scenario stored in your PersonAuth registry:
+
+```bash
+curl -fsSL https://get.cotutorial.com/install.sh | bash -s -- --run <scenario-id>
+```
+
+Preflight the same scenario without installing or executing anything:
+
+```bash
+curl -fsSL https://get.cotutorial.com/install.sh | bash -s -- --check --run <scenario-id> --dry-run
+```
+
+`--check` reports the resolved release, the target venv/binary, the HTTP status of every artifact and the credential
+state, then prints the exact `cotutorial registry run …` command it would execute.
+
+Flags after the scenario id are forwarded verbatim to `cotutorial registry run`:
+
+| Flag | Effect |
+| --- | --- |
+| `--yes` | Authorize mutating machine steps |
+| `--dry-run` | Preflight the scenario steps without executing them |
+| `--human-step STEP_ID` | Acknowledge one named human boundary step (repeatable) |
+| `--receipt-out PATH` | Write a `cotutorial.run-receipt/v1` evidence file |
+| `--allow-shell-probes` | Permit `PROBE` shell steps (default: fail closed) |
+| `--api-base URL` | Override the registry API base (`COTUTORIAL_API_BASE`) |
+| `--` | Forward everything after it verbatim |
+
+Other installer options: `--scenario <id>` (alias), a positional `<scenario-id>`, `--no-run`, `--help`,
+`COTUTORIAL_AUTO_LOGIN=1` (continue into the device flow when credentials are missing), and the environment
+overrides `COTUTORIAL_GET_URL`, `COTUTORIAL_HOME`, `COTUTORIAL_BIN_DIR`, `COTUTORIAL_CREDENTIALS_PATH`,
+`COTUTORIAL_WHEEL_TAG`, `COTUTORIAL_WHEEL_PLATFORM`.
+
+Exit codes: `0` success, `1` install/precondition failure, `2` usage, `3` unsupported platform, `4` authentication
+required. Registry runs need PersonAuth credentials in `~/.config/cotutorial/credentials.json`; without them the
+installer stops with `AUTH-REQUIRED` and the `cotutorial login` instruction.
+
+After installation the same operations are available directly: `cotutorial registry list` shows the scenarios you can
+run and `cotutorial registry run <scenario-id>` executes one.
 
 ## CLI Authentication (RFC 8628 Device Grant)
 
@@ -16,7 +61,8 @@ cotutorial login
 
 - Starts a Device Authorization request against `https://personauth.com/oauth/device` (`client_id=cotutorial-cli`).
 - Prompts you with `!https://personauth.com/device` and a short user code.
-- Caches tokens under `~/.config/cotutorial/auth.json` (`0600`) after `email_verified === true`.
+- Caches tokens under `~/.config/cotutorial/credentials.json` (`0600`) after `email_verified === true`.
+- That file is also what `cotutorial registry run` reads; override the location with `COTUTORIAL_CREDENTIALS_PATH`.
 
 ## System One Routing, Catalog & MCP
 

@@ -7,7 +7,7 @@
 - [Architecture: OQLLM Operational Tasks & Co-Tutorial Extensions](architecture/oqllm-operational-tasks.md)
 - [Architecture: Hybrid VM Browser Clone, Lockerless Secret Relay & TellMesh Service Sharing](architecture/hybrid-vm-lockerless-tellmesh-architecture.md)
 - [Architecture: wellmanifest/sorust Python + Rust Kernel](architecture/sorust-binary-architecture.md)
-- [Guide: CLI Installation & PersonAuth Authentication](guides/cli-and-auth.md)
+- [Guide: CLI Installation, PersonAuth Authentication & Registry Scenario Run](guides/cli-and-auth.md)
 - [Guide: Twinerd VM noVNC Embedded Browser & AI KVM Demo](guides/twinerd-novnc-kvm-demo.md)
 - [Runbook: Installing willman-integration GitHub App & Lockerless Storage](runbooks/github-app-willman-integration.md)
 - [Runbook: Plesk (prototypowanie.pl) DNS & Let's Encrypt Cutover](runbooks/plesk-dns-tls-cutover.md)
