@@ -2,14 +2,14 @@
   "$schema": "https://wellmanifest.dev/schemas/deployment/v1",
   "schema": "wellmanifest.deployment/v1",
   "id": "cotutorial-docs",
-  "version": "0.2.0",
+  "version": "0.9.0",
   "description": "Cotutorial service contract for docs.cotutorial.com on Plesk prototypowanie.pl.",
   "environment": "production",
   "source": {
     "ref": "cotutorial-docs-main",
     "repository": "https://github.com/cotutorial/docs",
-    "revision": "0000000000000000000000000000000000000000",
-    "artifactDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "revision": "3af26f6442adbaa08191c26b24b260c7b91a5bc6",
+    "artifactDigest": "sha256:56c9adab735034dfe6a5fb017bde2c2c447f831456475bf882bd8af3cd41db42",
     "entrypoint": "site/index.html"
   },
   "target": {
