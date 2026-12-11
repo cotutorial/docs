@@ -8,16 +8,16 @@
 
 ## Goal and scope
 
-Record the manual deployment of docs.cotutorial.com of 2026-12-11 and make `deployment.json`
-name what is live instead of placeholders.
+Make `deployment.json` of docs.cotutorial.com name what is live instead of placeholders:
+`source.revision` is the revision deployed on 2026-12-11, `version` equals the repository
+version carrier (`VERSION`, 0.9.0), and `artifactDigest` is the sha256 of the 12 deployed
+files (2 site files and 10 guides).
 
-Scope (workstream `integration`): `operations/**`, `deployment.json`.
+Scope (workstream `integration`): `deployment.json`.
 
-- `operations/OPERATIONS-2026-12-11.md` (new): the live revision, the four changed files, the
-  verification, rollback and the descriptor fields. It is kept out of `docs/`, because every file
-  under `docs/` is published on the documentation site.
-- `deployment.json`: `source.revision` is the deployed revision, `version` equals the repository
-  version carrier (`VERSION`, 0.9.0), and `artifactDigest` is the sha256 of the 12 deployed files.
+The operational record of that deployment is not kept in this repository: every file under
+`docs/` is published on the documentation site, and `operations/` is the directory of domain
+contracts. The receipts stay on the building host and next to the deployment on the server.
 
 `target.bindingDigest` stays the placeholder: the standard defines it as the digest of a binding
 record in a registry that the executor loads itself, and no executor or registry exists for this
