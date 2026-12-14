@@ -1,0 +1,80 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-014",
+  "summary": "Add guide for twinerd-tui themes, 3-pane split DAG, ASCII browser and video showcase",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-014/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/guides/twinerd-tui-ascii-showcase.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "a13089d2531ac6af3c251ba7c172b3f27aa3fdb7",
+    "targetBranch": "main",
+    "outcome": "Publish CLI guide for twinerd-tui color themes, 3-pane split ratios, HTML/desktop GUI modes, Heyasa TUI presets, and showcase links on docs.cotutorial.com.",
+    "nonGoals": [
+      "Alter existing site build pipelines or deployment descriptors"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 5,
+      "maxAffectedComponents": 2,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add guide Markdown file under docs/guides/ and link it from docs/README.md.",
+      "components": [
+        {
+          "name": "cotutorial-tui-guide",
+          "paths": [
+            "docs/guides/twinerd-tui-ascii-showcase.md"
+          ]
+        },
+        {
+          "name": "docs-index",
+          "paths": [
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Publish twinerd-tui showcase guide in docs/README.md index"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert ticket-014 branch."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor agent --base main --head HEAD"
+        ],
+        "evidence": "GOV-PASS (0 errors, 0 warnings)."
+      }
+    ]
+  }
+}
