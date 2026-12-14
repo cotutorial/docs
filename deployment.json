@@ -8,13 +8,13 @@
   "source": {
     "ref": "cotutorial-docs-main",
     "repository": "https://github.com/cotutorial/docs",
-    "revision": "40f190d02068514210022a5d6da6beac745d2482",
-    "artifactDigest": "sha256:768cb11f588d5dcd177879324e6390a858a5ac5ea72447f0cc1e7b5f8d518056",
+    "revision": "9a766a329f32f484bcaa19d5a0615ccb536806e7",
+    "artifactDigest": "sha256:79abab36e928b5d25aba283afe8b4da753806dd48f613c5913d5e9e535662255",
     "entrypoint": "site/index.html"
   },
   "target": {
     "bindingRef": "plesk:prototypowanie.pl:docs.cotutorial.com",
-    "bindingDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    "bindingDigest": "sha256:836813cc0676664d2cbabaa1786225f32f285858f8a325210564582bf986db9c"
   },
   "strategy": {
     "type": "atomic",
