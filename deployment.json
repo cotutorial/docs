@@ -8,8 +8,8 @@
   "source": {
     "ref": "cotutorial-docs-main",
     "repository": "https://github.com/cotutorial/docs",
-    "revision": "3af26f6442adbaa08191c26b24b260c7b91a5bc6",
-    "artifactDigest": "sha256:56c9adab735034dfe6a5fb017bde2c2c447f831456475bf882bd8af3cd41db42",
+    "revision": "40f190d02068514210022a5d6da6beac745d2482",
+    "artifactDigest": "sha256:768cb11f588d5dcd177879324e6390a858a5ac5ea72447f0cc1e7b5f8d518056",
     "entrypoint": "site/index.html"
   },
   "target": {

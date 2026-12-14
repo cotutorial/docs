@@ -1,0 +1,73 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-016",
+  "summary": "Update deployment descriptor to 40f190d and artifactDigest after showcase guide deploy",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-016/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "deployment.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "40f190d02068514210022a5d6da6beac745d2482",
+    "targetBranch": "main",
+    "outcome": "Align deployment.json with live manual-owner-override deployment of docs.cotutorial.com including twinerd-tui-ascii-showcase.md.",
+    "nonGoals": [
+      "Modify documentation markdown or HTML content"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update source.revision and source.artifactDigest in deployment.json to match verified deployed files.",
+      "components": [
+        {
+          "name": "deployment-descriptor",
+          "paths": [
+            "deployment.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [
+        "Update source.revision and source.artifactDigest in deployment.json"
+      ],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert deployment.json update in ticket-016."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor agent --base origin/main --head HEAD"
+        ],
+        "evidence": "GOV-PASS passed after updating deployment.json."
+      }
+    ]
+  }
+}
