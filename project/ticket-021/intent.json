@@ -1,0 +1,71 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-021",
+  "summary": "Document OQL to cotutorial.tutorial/v1 to URI Bus path (CT-01)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-021/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/runbooks/oql-cotutorial-uribus.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "4b7ad70cfdb2db75f69f7f9eb4b3fb8dabe387bb",
+    "targetBranch": "main",
+    "outcome": "Document the verified read-only OQL -> cotutorial.tutorial/v1 -> human gate -> URI Bus runbook with secret-redaction invariants and NOT_RUN live runtime status (CT-01).",
+    "nonGoals": [
+      "No live LLM calls, secret logging, or mutating production deployment."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 25,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Document the verified read-only OQL -> cotutorial.tutorial/v1 -> human gate -> URI Bus runbook with secret-redaction invariants and NOT_RUN live runtime status (CT-01).",
+      "components": [
+        {
+          "name": "docs",
+          "paths": [
+            "docs/runbooks/oql-cotutorial-uribus.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "docs/runbooks/oql-cotutorial-uribus.md"
+      }
+    ]
+  }
+}
