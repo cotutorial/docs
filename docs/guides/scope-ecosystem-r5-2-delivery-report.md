@@ -4,10 +4,11 @@ Durable summary of the `Scope-Ecosystem-2026-12-24-r5.2` execution across `~/git
 
 ## Summary Counts
 
-- **Total tickets delivered in session:** **54** (`54 MERGED`, `0 PR OPEN`)
-- **`autonomous-validator-proof` (`app/ifuri-validator-agent`, exact-head `APPROVED` + merge):** **12** PRs
+- **Total tickets delivered in session:** **55** merged (`13` autonomous-validator-proof incl. `cotutorial/docs#24`, `42` manual-owner-override) + **1 PR OPEN** (`oqlos/dsllm-browser#2`, head `fc74d39`, `LOCAL_DIRECT_PR_REGISTRY_PROFILE_UNAVAILABLE`)
+- **`autonomous-validator-proof` (`app/ifuri-validator-agent`, exact-head `APPROVED` + merge):** **13** PRs (including `cotutorial/docs#24` → `04377c750e90cb2626e0eac0199815e7ada0446e`)
 - **`manual-owner-override` (`tom-sapletta-com`):** **42** PRs
-- **Terminal leases settled (`status: "released"`):** **16**
+- **Terminal leases settled (`status: "released"`):** **18** (16 prior + `cotutorial/docs/ticket-022` + `uritime/uribus/ticket-035`)
+- **Clean merged `agent:antigravity` worktrees retired via `cotutorial` / `wellman cotutorial`:** **32**
 - **Terminal leases kept fail-closed (`matching_merged_receipt_required`):** **5**
 - **Missing `r5.2` repos inaccessible on GitHub (`Could not resolve to a Repository`):** **22**
 - **Additional `r5.2` repos cloned and delivered:** **2** (`oqlos/pilcd`, `tom-sapletta-com/onlyDSL`)
@@ -28,6 +29,7 @@ Durable summary of the `Scope-Ecosystem-2026-12-24-r5.2` execution across `~/git
 | `oqlos/pay-oqlos-com` | `ticket-001` (`INV-08`) | [#4](https://github.com/oqlos/pay-oqlos-com/pull/4) | `a9d648dcfe375c5bf14532d5fe72dbc1123e1e46` |
 | `semcod/flowguard` | `ticket-007` (`FG-01`) | [#8](https://github.com/semcod/flowguard/pull/8) | `64f38da79eabfbff4cb10bf090e6bc8e106892dd` |
 | `wellmanifest/wellman` | `ticket-227` (`cotutorial fleet` CLI fix) | [#243](https://github.com/wellmanifest/wellman/pull/243) | `0d8a2622c484aa01e3f8227c3cdc8aa01acf0284` |
+| `cotutorial/docs` | `ticket-022` (r5.2 delivery ledger) | [#24](https://github.com/cotutorial/docs/pull/24) | `04377c750e90cb2626e0eac0199815e7ada0446e` |
 
 ## Human Owner Merges (`manual-owner-override`, 42)
 
@@ -59,10 +61,39 @@ Distinct from `autonomous-validator-proof` (merged directly by `tom-sapletta-com
 - `oqlos/dsllm` full PHP suite (`bash plesk/tests/check34.sh`): `PASS DSLLM PHP 34` (`exit=0`, PHP 8.4.11).
 - `semcod/gitev` `origin/main` (`2d9a3fe`): `PLF-049` / `GV-03` verified zero drift (`matrix_sha256: 5ada07411928028479f30c66e95754accb5f6a994c7d0f9ddfd68fb529e66d9d`, `holdout_policy: frozen_read_only`).
 
+## Continuation Addendum (2026-12-24, `cotutorial 0.12.0` + `DB-02` + `URITime`)
+
+### Open Pull Request (`PR OPEN`, not merged)
+- `oqlos/dsllm-browser#2` (`ticket-002`, head `fc74d39`, `DB-02`): measured OPFS model cache (`src/model-cache.mjs` + `src/capability-contract.mjs`, synthetic 4 KiB GGUF-header fixtures on `http://127.0.0.1`) across two desktop browser binaries:
+  - `Google Chrome 157.0.8103.78`: `hits: 13`, `misses: 2` (`NotFoundError`), `memoryBytes: 49152` (`storage.estimate().usage: 58922`), `evictedCount: 1`, `limitRejected: true`, `tamperRejected: true`, `persistedAcrossReload: true`, `countAfterCleanup: 0`.
+  - `Chromium 159.0.8154.58 snap`: identical measured values.
+  - `node --test tests/test_capability_contract.mjs`: `4/4 pass`; `firefox-desktop-linux`, `webkit-mobile`, and real multi-hundred-MB `wllama` weights remain `NOT_RUN`.
+  - `run-local-direct-pr.sh` returned `LOCAL_DIRECT_PR_REGISTRY_PROFILE_UNAVAILABLE` (`oqlos/dsllm-browser` is not yet in `direct-pr-registry.json`).
+
+### Local Cross-Repo & Archive Verifications
+- **URITime cross-repo E2E (local via `urt/.venv/bin/python`):** `urt/models/test_golden_contract.py` (`2 passed`), `urtlog/models/test_shared_golden_contract.py` (`2 passed`), `uribus/models/test_shared_golden_contract.py` (`2 passed`), and `uritime-cross-repo-e2e.yml` smoke script printed `URITIME_CROSS_REPO_E2E_OK`. Remote CI run `51556541845` on `uritime/urtlog` (`3053600`): `Live PostgreSQL 16 CQRS sink tests` passed (`success`), while `Cross-repo E2E` failed solely in `Check out URT main` because `uritime/urt` is private and checked out with `persist-credentials: false` default `GITHUB_TOKEN`.
+- **`URIReactor-0.3` (from `Scope-Ecosystem-2026-12-24-r5.2/extensions/r5.1/URIReactor-0.3`):** `26/27` tests passed without `SCOPE_FIXTURE`, and `test_scope_real_proposals` passed on both `r5.2` and `r5.0` (**27/27**).
+- **`semcod/gitev` `GV-03` live probe deferred:** local Ollama (`http://127.0.0.1:11434/api/ps`) actively held `SpeakLeash/bielik-11b-v3.0-instruct:Q4_K_M` / `qwen3:8b` (`keep_alive`, `expires_at: 2319-04-05`); probe aborted to avoid evicting another process's active model on the 8 GiB RTX 4060.
+
+### CoTutorial Operational Runs & Receipts (`32` worktrees retired, `1` lease settled)
+- **`cotutorial watch --once --check-lockerless-stale --check-twinerd`:** `overall_status: "healthy"` (`run_watch_517a610d`; `Lockerless`: `261` entries, `0` stale/expiring; `Twinerd`: `2` targets, `kvm_connector: true`).
+- **`cotutorial repo-registry`:** generated gitignored `.subactor/recovery/workspace-repo-registry.json` (`1146` repositories, `54` operations, `ttlSeconds: 300`).
+- **`wellman cotutorial run worktree-retire --apply --yes` (`9` worktrees retired, `receiptVerified: true`):**
+  - `uritime/uribus` `ticket-035` (`run_wellman-worktree-retire-ticket-035-apply_18f897d4`; lease settled via `receipt:github-pr:uritime/uribus:43`, `settlement-0da5439400bfad54dce6a7a827a4326fd8a0a66b389cb7c91d1779d843a6c78e.json`).
+  - `uritime/uribus` `ticket-036`, `ticket-037`, `ticket-038` (`run_wellman-worktree-retire-ticket-036-apply_4b3b560e`).
+  - `uritime/urtlog` `ticket-328`, `ticket-329`, `ticket-331` (`run_wellman-worktree-retire-ticket-328-apply_b59cf06f`).
+  - `semcod/apifit` `ticket-023` (`run_wellman-worktree-retire-ticket-023-apply_f37daa0e`).
+  - `wellmanifest/code-dsl` `ticket-016` (`run_wellman-worktree-retire-ticket-016-apply_a1c68826`).
+- **`cotutorial run --executor shell` (`21` + `2` worktrees retired, no `--force`, `cotutorial receipt verify` `digestMatches=True`):**
+  - 21 clean merged unleased `agent:antigravity` worktrees across `oqlos`, `prototypowanie`, `tom-sapletta-com`, `tellmesh`, and `digitaltwin-run` (`run_retire-21-merged-antigravity-worktrees_6c14fd28`).
+  - `cotutorial/docs` `ticket-021` and `ticket-022` (released, clean, byte-identical to `origin/main`; receipt `retire-021-022-receipt.json`).
+- **8 foreign-actor settleable leases left untouched pending owner direction:** `wellmanifest/wellman/ticket-188` (`agent:codex`), `wellmanifest/uriprocess/ticket-011` (`agent:coding-agent`), `wellmanifest/code-dsl/ticket-017` (`agent:claude`, active lease), `semcod/apifit/ticket-015` (`agent:codex`), `semcod/gitev/ticket-088` (`agent:codex`), `uritime/urtlog/ticket-280` (`opencode`), `uritime/uribus/ticket-028` and `ticket-029` (`opencode`).
+- **`subactor/.worktrees/.quarantine` (read-only):** 4 directories (`PLF-28490` 2× clean, `PLF-28494` 2× dirty) belonging to `validation-clones/subactor/validator-agent`, untouched.
+
 ## Known Blockers & `NOT_RUN` Gaps
 
 - **Fail-closed leases (5):** `oqlos/ticket-026`, `oqlos/ticket-027`, `oqlos/ticket-028`, `oqlos/oql-scenario/ticket-046`, `semcod/planfile/ticket-437` (`matching_merged_receipt_required`).
 - **Locally blocked repos (5):** `oqllm/oqllm` (`ticket-006..010` leases without `new-ticket.sh`), `wellmanifest/lifecycle` (`ticket-015/`), `digitaltwin-run/twin` (`ticket-017/`), `digitaltwin-run/twinstudio` (dirty tracked files), `moditok/moditok` (untracked drafts).
 - **Inaccessible on GitHub (22):** `heyasa/{ecosystem-hi,pagevm-wasm}`, `onitok/onitok`, `onmykey/{atlas-audio-bridge,atlas-pi-audio,hid}`, `oqlos/org-metadata`, `prototypowanie/{artifact-resolver,atlas,atlas-agent,interaction-form,offer-studio,paxlet,szybkawycena,uripot}`, `uritime/{uribus-mqtt,urireactor}`, `wellmanifest/{atlas-agent,conversation-atlas,conversation-protocol,gesture-control,project-evidence}`.
-- **External CI issue:** `uritime/urtlog` `Cross-repo E2E (urt + urtlog + uribus)` (`repository 'https://github.com/uritime/urt/' not found`).
-- **`NOT_RUN`:** live LLM ablation (`GV-03`, `DS-01`), physical 2-browser cache measurements (`DB-02`), TypeScript OQL parser (`OQ-02`), physical hardware (Waveshare/USB/ADC/MQTT/serial/desktop/voice/OCR), live PSP/PersonAuth/Docker Compose, and production deployments.
+- **External CI issue:** `uritime/urtlog` `Cross-repo E2E (urt + urtlog + uribus)` (`Check out URT main` fails because `uritime/urt` is private and checked out with `persist-credentials: false` default token).
+- **`NOT_RUN`:** live LLM ablation (`GV-03`, `DS-01`), mobile WebKit/Firefox and real multi-hundred-MB `wllama` cache measurements (`DB-02`), TypeScript OQL parser (`OQ-02`), physical hardware (Waveshare/USB/ADC/MQTT/serial/desktop/voice/OCR), live PSP/PersonAuth/Docker Compose, and production deployments.
