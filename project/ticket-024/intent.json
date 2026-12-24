@@ -1,0 +1,71 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-024",
+  "summary": "Finalize Scope-Ecosystem r5.2 ledger with GV-03, PR 842, and mcp-manager 31 diagnostics",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-024/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "5a01a700e520fbcf88384e333d7259ee278475c1",
+    "targetBranch": "main",
+    "outcome": "Finalize docs/guides/scope-ecosystem-r5-2-delivery-report.md with 58 merged PRs (15 autonomous-validator-proof incl. cotutorial/docs#25 and semcod/gitev#116 GV-03, 43 manual-owner-override incl. oqlos/dsllm-browser#2), 27 settled leases, 48 retired clean worktrees, live cotutorial watch HTTP+TLS sweep, and root-cause diagnostics for wellmanifest/new-project#842 and semcod/mcp-manager#31.",
+    "nonGoals": [
+      "No runtime code changes, no lease modifications, and no unverified deployment claims."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update the existing repository-scoped ledger guide under docs/guides/ with the final verified 2026-12-24 snapshot.",
+      "components": [
+        {
+          "name": "ticket-024",
+          "paths": [
+            "docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "test -s docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+        ],
+        "evidence": "docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+      }
+    ]
+  }
+}

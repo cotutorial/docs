@@ -4,16 +4,16 @@ Durable summary of the `Scope-Ecosystem-2026-12-24-r5.2` execution across `~/git
 
 ## Summary Counts
 
-- **Total tickets delivered in session:** **55** merged (`13` autonomous-validator-proof incl. `cotutorial/docs#24`, `42` manual-owner-override) + **1 PR OPEN** (`oqlos/dsllm-browser#2`, head `fc74d39`, `LOCAL_DIRECT_PR_REGISTRY_PROFILE_UNAVAILABLE`)
-- **`autonomous-validator-proof` (`app/ifuri-validator-agent`, exact-head `APPROVED` + merge):** **13** PRs (including `cotutorial/docs#24` → `04377c750e90cb2626e0eac0199815e7ada0446e`)
-- **`manual-owner-override` (`tom-sapletta-com`):** **42** PRs
-- **Terminal leases settled (`status: "released"`):** **18** (16 prior + `cotutorial/docs/ticket-022` + `uritime/uribus/ticket-035`)
-- **Clean merged `agent:antigravity` worktrees retired via `cotutorial` / `wellman cotutorial`:** **32**
+- **Total tickets delivered in session:** **58** merged (`15` autonomous-validator-proof, `43` manual-owner-override), **`0` session PRs OPEN**
+- **`autonomous-validator-proof` (`app/ifuri-validator-agent`, exact-head `APPROVED` + merge):** **15** PRs (incl. `cotutorial/docs#25` → `5a01a700e520fbcf88384e333d7259ee278475c1` and `semcod/gitev#116` / `GV-03` → `26db6d4791baa852a0ff344279d660b037d7174e`)
+- **`manual-owner-override` (`tom-sapletta-com`):** **43** PRs (incl. `oqlos/dsllm-browser#2` / `DB-02` → `5e9e932931de60ae4617fa05893617f866cbc819`)
+- **Terminal leases settled (`status: "released"`):** **27** (`19` prior incl. `cotutorial/docs/ticket-023` + `6` expired owner-approved foreign-actor leases + `wellmanifest/uriprocess/ticket-011` after `2026-12-24T12:15:37Z` + `semcod/gitev/ticket-107`; note `wellmanifest/code-dsl/ticket-017` was externally released)
+- **Clean merged `agent:antigravity` worktrees retired via `cotutorial` / `wellman cotutorial`:** **48** (`9` via `wellman cotutorial` + `39` via `cotutorial run --executor shell`, zero `--force`)
 - **Terminal leases kept fail-closed (`matching_merged_receipt_required`):** **5**
 - **Missing `r5.2` repos inaccessible on GitHub (`Could not resolve to a Repository`):** **22**
 - **Additional `r5.2` repos cloned and delivered:** **2** (`oqlos/pilcd`, `tom-sapletta-com/onlyDSL`)
 
-## Autonomous Validator Merges (`autonomous-validator-proof`, 12)
+## Autonomous Validator Merges (`autonomous-validator-proof`, 15)
 
 | Repository | Ticket / Task | PR | Merge SHA |
 | --- | --- | --- | --- |
@@ -30,8 +30,10 @@ Durable summary of the `Scope-Ecosystem-2026-12-24-r5.2` execution across `~/git
 | `semcod/flowguard` | `ticket-007` (`FG-01`) | [#8](https://github.com/semcod/flowguard/pull/8) | `64f38da79eabfbff4cb10bf090e6bc8e106892dd` |
 | `wellmanifest/wellman` | `ticket-227` (`cotutorial fleet` CLI fix) | [#243](https://github.com/wellmanifest/wellman/pull/243) | `0d8a2622c484aa01e3f8227c3cdc8aa01acf0284` |
 | `cotutorial/docs` | `ticket-022` (r5.2 delivery ledger) | [#24](https://github.com/cotutorial/docs/pull/24) | `04377c750e90cb2626e0eac0199815e7ada0446e` |
+| `cotutorial/docs` | `ticket-023` (r5.2 continuation addendum) | [#25](https://github.com/cotutorial/docs/pull/25) | `5a01a700e520fbcf88384e333d7259ee278475c1` |
+| `semcod/gitev` | `ticket-107` (`GV-03` live `qwen2.5-coder:14b` ablation) | [#116](https://github.com/semcod/gitev/pull/116) | `26db6d4791baa852a0ff344279d660b037d7174e` |
 
-## Human Owner Merges (`manual-owner-override`, 42)
+## Human Owner Merges (`manual-owner-override`, 43)
 
 Distinct from `autonomous-validator-proof` (merged directly by `tom-sapletta-com`; never reverted):
 
@@ -44,7 +46,7 @@ Distinct from `autonomous-validator-proof` (merged directly by `tom-sapletta-com
 - `oqlos/oqlos#50` (`82e2f3fc`), `#51` (`2342b85c`), `#52` (`804f1b58`)
 - `oqlos/oql-scenario#76` (`89c2fd21`)
 - `oqlos/dsllm#5` (`3bcde8e7`), `#6` (`5311cc36`), `#7` (`f976086a`), `#8` (`e540e7f2`), `#9` (`5725fe47`)
-- `oqlos/dsllm-browser#1` (`ef744f71`)
+- `oqlos/dsllm-browser#1` (`ef744f71`), `#2` (`5e9e9329`, `DB-02`)
 - `prototypowanie/pay-szybkawycena-pl#3` (`3344c162`)
 - `oqlos/pay#2` (`f597856e`)
 - `tellmesh/uricontrol#2` (`5d043384`), `tellmesh/uriresolver#1` (`27eb8843`), `tellmesh/urisys#4` (`6efb5e04`), `tellmesh/uritransport#1` (`edbc6cb4`), `tellmesh/uri2flow#1` (`cb246f22`), `tellmesh/urisys-automation-lab#2` (`1a5e992d`)
@@ -90,10 +92,38 @@ Distinct from `autonomous-validator-proof` (merged directly by `tom-sapletta-com
 - **8 foreign-actor settleable leases left untouched pending owner direction:** `wellmanifest/wellman/ticket-188` (`agent:codex`), `wellmanifest/uriprocess/ticket-011` (`agent:coding-agent`), `wellmanifest/code-dsl/ticket-017` (`agent:claude`, active lease), `semcod/apifit/ticket-015` (`agent:codex`), `semcod/gitev/ticket-088` (`agent:codex`), `uritime/urtlog/ticket-280` (`opencode`), `uritime/uribus/ticket-028` and `ticket-029` (`opencode`).
 - **`subactor/.worktrees/.quarantine` (read-only):** 4 directories (`PLF-28490` 2× clean, `PLF-28494` 2× dirty) belonging to `validation-clones/subactor/validator-agent`, untouched.
 
+## Final Continuation Addendum (2026-12-24, `GV-03` Live Ablation + PR Diagnostics + `48` Retired Worktrees)
+
+### `oqlos/dsllm-browser#2` (`DB-02`) — Merged (`manual-owner-override`)
+- Merged directly by `tom-sapletta-com` (`5e9e932931de60ae4617fa05893617f866cbc819`, head `fc74d39`), distinct from `autonomous-validator-proof`.
+- `Google Chrome 157.0.8103.78` and `Chromium 159.0.8154.58 snap`: `hits: 13`, `misses: 2`, `memoryBytes: 49152` (`storage.estimate().usage: 58922`), `evictedCount: 1`, `limitRejected: true`, `tamperRejected: true`, `persistedAcrossReload: true`, `countAfterCleanup: 0`; `node --test`: `4/4 pass`.
+
+### `semcod/gitev#116` (`ticket-107`, `GV-03`) — Live 3-Variant Ablation Merged (`autonomous-validator-proof` #15)
+- Executed existing `PLF-049` context ablation on `qwen2.5-coder:14b` via `https://api.oqllm.com` (identical `matrix_sha256: 5ada07411928028479f30c66e95754accb5f6a994c7d0f9ddfd68fb529e66d9d`, `temperature=0`, `seed=42`, `num_ctx=4096`, `num_predict=1024`, frozen holdout verified unchanged after every variant):
+  - `none` (goal only): `first_attempt: 1/5`, `retry: 0/0`, `abstention: 0/5` (reused cached replies, `tokens: null`).
+  - `apifit_minimal` (typed contract, no hints/examples): `first_attempt: 1/5`, `retry: 0/2`, `abstention: 2/5`, `total_ms: 161559`.
+  - `evidence_bundle` (canonical `PLF-049` pin `f27d7bf0...`): **`first_attempt: 5/5`**, `retry: 0/0`, `abstention: 0/5`, `input_tokens: 1010`, `output_tokens: 275`, `total_ms: 116813`, `estimated_usd: null`.
+- Model selection probes recorded honestly: `qwen3.5:4b` & `qwen3:4b` (`HTTP 502 / tellmesh_grant_request_failed 401`), `deepseek-v4.1-flash-*` (`HTTP 502 / upstream_error`).
+- `semcod/gitev#116` (`eb5a4f53c84b`) approved (`6495934373`) and merged (`26db6d4791baa852a0ff344279d660b037d7174e`) by `app/ifuri-validator-agent`; lease settled (`settlement-c552287e92b038f4a8f873bd0a6d9e164d839c97a7336020758becacecfec09b.json`).
+
+### CoTutorial Operational Sweeps, Lease Settlements (`27`) & Retired Worktrees (`48`)
+- **`cotutorial watch` HTTP + TLS sweep (`run_watch_c95208a0`):** `overall_status: "healthy"` (6/6 sensors: `api.oqllm.com:443` `40.98d` / HTTP `200`, `user.cotutorial.com:443` `74.19d` / HTTP `200`, `Lockerless` `261/0/0`, `Twinerd` `2` targets / KVM OK).
+- **Owner-authorized expired lease settlements (`7`):**
+  - 6 expired foreign-actor leases (`settle-6-expired-leases-receipt.json`, `digestMatches=True`, lease only): `wellmanifest/wellman/ticket-188`, `semcod/apifit/ticket-015`, `semcod/gitev/ticket-088`, `uritime/urtlog/ticket-280`, `uritime/uribus/ticket-028`, `uritime/uribus/ticket-029`.
+  - `wellmanifest/uriprocess/ticket-011` (`receipt:github-pr:wellmanifest/uriprocess:14`, settled after `2026-12-24T12:15:37Z`, `settle-uriprocess-ticket-011-receipt.json`, `digestMatches=True`).
+  - `wellmanifest/code-dsl/ticket-017` (`agent:claude`) left untouched; observed externally released (`rev=3`).
+- **Additional `16` clean `agent:antigravity` worktrees retired via `cotutorial run --executor shell` (total `48`, zero `--force`):** `retire-final-3-worktrees-receipt.json` (`dsllm-browser/002`, `cotutorial/docs/023`, `pilcd/001`), `retire-squash-batch-receipt.json` (`10` worktrees), `retire-fg007-dsl038-receipt.json` (`flowguard/007`, `dsl/038`), `retire-ticket-107-receipt.json` (`gitev/107`).
+- **Owner handoff runbook verified:** `.subactor/recovery/owner-remaining-actions.json` (`plan_hash=sha256:f8c3862b99377bcab939664bd2523d9bb3a8ab53d30e51cba465217db61c9294`, 3/3 machine probes exit 0).
+
+### Open External PRs Diagnosed (14 GitHub orgs scanned)
+- **`wellmanifest/new-project#842` (`ticket-579`, `54b9cb90dc73`):** all 3 technical checks `PASS` (`test`, `windows-governance`, `onedev/local-verify`), deterministic `wellman validate` OK, `semver-adoption.test.py` `4/4 OK`, `governance-check.sh` `GOV-PASS`. Blocked solely because `governance/semver.lock.json` triggers `semantic_review.policy.required: true`, and all 4 LLM routes (`openrouter/z-ai/glm-5.3-flash`, `zai/glm-5.4`, `ollama/openai/qwen3.5:4b`, `minis/openai/qwen2.5-coder:14b`) failed/timed out within the 480s budget (`SEMANTIC_REVIEW_UNAVAILABLE`, `cost_usd: 0.0`). Unrelated local `wellman check` error: `GOV-WORKTREE-OVERLAP-003` in `ticket-546`.
+- **`semcod/mcp-manager#31` (`app/dependabot`, `@playwright/test 1.65.0 → 1.66.1`):** `onedev/local-verify` fails on `npm ci --ignore-scripts --no-audit --no-fund` because OneDev uses offline cache `/opt/mcp-manager-npm-cache` (`mcp-manager-offline-profile.json`) without `1.66.1`.
+- **`onmykey/hid.onmykey#35`:** `draft=true`, untouched.
+
 ## Known Blockers & `NOT_RUN` Gaps
 
 - **Fail-closed leases (5):** `oqlos/ticket-026`, `oqlos/ticket-027`, `oqlos/ticket-028`, `oqlos/oql-scenario/ticket-046`, `semcod/planfile/ticket-437` (`matching_merged_receipt_required`).
-- **Locally blocked repos (5):** `oqllm/oqllm` (`ticket-006..010` leases without `new-ticket.sh`), `wellmanifest/lifecycle` (`ticket-015/`), `digitaltwin-run/twin` (`ticket-017/`), `digitaltwin-run/twinstudio` (dirty tracked files), `moditok/moditok` (untracked drafts).
+- **Locally blocked repos (5):** `oqllm/oqllm` (19 leases, no `new-ticket.sh`), `wellmanifest/lifecycle` (`M project/TICKETS.md`, `?? project/ticket-015/`), `digitaltwin-run/twin` (`M project/TICKETS.md`, `?? project/ticket-017/`, 1 lease), `digitaltwin-run/twinstudio` (23 modified tracked files), `moditok/moditok` (18 untracked files/dirs).
 - **Inaccessible on GitHub (22):** `heyasa/{ecosystem-hi,pagevm-wasm}`, `onitok/onitok`, `onmykey/{atlas-audio-bridge,atlas-pi-audio,hid}`, `oqlos/org-metadata`, `prototypowanie/{artifact-resolver,atlas,atlas-agent,interaction-form,offer-studio,paxlet,szybkawycena,uripot}`, `uritime/{uribus-mqtt,urireactor}`, `wellmanifest/{atlas-agent,conversation-atlas,conversation-protocol,gesture-control,project-evidence}`.
-- **External CI issue:** `uritime/urtlog` `Cross-repo E2E (urt + urtlog + uribus)` (`Check out URT main` fails because `uritime/urt` is private and checked out with `persist-credentials: false` default token).
-- **`NOT_RUN`:** live LLM ablation (`GV-03`, `DS-01`), mobile WebKit/Firefox and real multi-hundred-MB `wllama` cache measurements (`DB-02`), TypeScript OQL parser (`OQ-02`), physical hardware (Waveshare/USB/ADC/MQTT/serial/desktop/voice/OCR), live PSP/PersonAuth/Docker Compose, and production deployments.
+- **External CI / host items:** `uritime/urtlog` `Cross-repo E2E` (`uritime/urt` is `PRIVATE`), `wellmanifest/wellman` local `main` at `e6dbd8f` (awaiting `git pull --ff-only origin main` to activate `ticket-227`), shared Ollama rotating `qwen3.5:9b` / `qwen3:8b`.
+- **`NOT_RUN`:** `DS-01` live ablation, `qwen3.5:4b` live `GV-03` ablation (blocked by TellMesh 401 and shared local GPU), mobile WebKit/Firefox and real multi-hundred-MB `wllama` cache measurements (`DB-02`), TypeScript OQL parser (`OQ-02`), physical hardware (Waveshare/USB/ADC/MQTT/serial/desktop/voice/OCR), live PSP/PersonAuth/Docker Compose, and production deployments.
