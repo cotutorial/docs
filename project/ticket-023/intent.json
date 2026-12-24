@@ -1,0 +1,71 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-023",
+  "summary": "Update Scope-Ecosystem r5.2 ledger with DB-02 and cotutorial receipts",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-023/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "04377c750e90cb2626e0eac0199815e7ada0446e",
+    "targetBranch": "main",
+    "outcome": "Append verified DB-02 two-browser OPFS evidence, URITime local cross-repo E2E verification, URIReactor-0.3 tests, GV-03 Ollama contention findings, cotutorial watch/repo-registry runs, and 32 retired clean worktree receipts to docs/guides/scope-ecosystem-r5-2-delivery-report.md.",
+    "nonGoals": [
+      "No runtime code changes, no foreign lease modifications, and no unverified deployment claims."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Extend the existing repository-scoped ledger guide under docs/guides/ with a dated addendum separating autonomous merges, manual-owner-override merges, open PRs, and NOT_RUN gaps.",
+      "components": [
+        {
+          "name": "ticket-023",
+          "paths": [
+            "docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "test -s docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+        ],
+        "evidence": "docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+      }
+    ]
+  }
+}
