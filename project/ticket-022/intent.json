@@ -1,0 +1,73 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-022",
+  "summary": "Add Scope-Ecosystem r5.2 delivery and operational ledger report",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-022/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "db76f732484723eee8eb7318af790bd7c5e0974a",
+    "targetBranch": "main",
+    "outcome": "Publish the durable Scope-Ecosystem r5.2 delivery and operational ledger under docs/guides/ and link it from docs/README.md.",
+    "nonGoals": [
+      "No runtime code changes, no lease modifications, and no unverified deployment claims."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Store the consolidated delivery ledger as a repository-scoped guide linked from docs/README.md.",
+      "components": [
+        {
+          "name": "ticket-022",
+          "paths": [
+            "docs/guides/scope-ecosystem-r5-2-delivery-report.md",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "test -s docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+        ],
+        "evidence": "docs/guides/scope-ecosystem-r5-2-delivery-report.md"
+      }
+    ]
+  }
+}
