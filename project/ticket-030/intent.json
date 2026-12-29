@@ -1,0 +1,89 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-030",
+  "summary": "Add read-only CoTutorial bottleneck report guide for Atlas r6.56",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-030/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/guides/cotutorial-bottleneck-report.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "c0ee6f32093ffbc14468378a595dd7222671fb0c",
+    "targetBranch": "main",
+    "outcome": "Publish read-only synthetic CoTutorial bottleneck and throughput report scenario guide docs/guides/cotutorial-bottleneck-report.md binding Atlas r6.56 merged report and conversation-atlas revisions and linking it from docs/README.md.",
+    "nonGoals": [
+      "No runtime code changes, no new scheduler, no live repository mutations, no automatic ticket import, and no execution or acceptance authority grant."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow the existing docs/guides/ layout established by wellman-reactor-read-only-gate.md and link the new guide from docs/README.md.",
+      "components": [
+        {
+          "name": "cotutorial-bottleneck-guide",
+          "paths": [
+            "docs/guides/cotutorial-bottleneck-report.md",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "test -s docs/guides/cotutorial-bottleneck-report.md",
+          "grep -q 'proc://wellmanifest-report/build-bottleneck-report/v1' docs/guides/cotutorial-bottleneck-report.md",
+          "grep -q 'HOLD' docs/guides/cotutorial-bottleneck-report.md"
+        ],
+        "evidence": "Guide exists, binds the merged report URI, and documents HOLD/UNKNOWN boundaries."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "grep -q 'cotutorial-bottleneck-report.md' docs/README.md"
+        ],
+        "evidence": "docs/README.md links the new guide."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "GOV-PASS (0 errors)."
+      }
+    ]
+  }
+}
