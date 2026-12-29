@@ -1,0 +1,88 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-029",
+  "summary": "Add read-only Wellman-Reactor acceptance gate CoTutorial guide for Atlas r6.55",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-029/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/guides/wellman-reactor-read-only-gate.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "f1d99d8f661c0558047b1f212e90cf9a7ece16dc",
+    "targetBranch": "main",
+    "outcome": "Publish read-only synthetic Wellman-Reactor acceptance gate CoTutorial scenario guide docs/guides/wellman-reactor-read-only-gate.md binding Atlas r6.55 merged SHAs and DockURI URIs, documenting Report #20 vs Attestation #24 contract drift, and linking it from docs/README.md.",
+    "nonGoals": [
+      "No runtime code changes, no live repository mutations, no automatic ticket import, and no execution or acceptance authority grant."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow the existing docs/guides/ layout established by exchange-bridge-read-only-scenario.md and link the new guide from docs/README.md.",
+      "components": [
+        {
+          "name": "wellman-reactor-gate-guide",
+          "paths": [
+            "docs/guides/wellman-reactor-read-only-gate.md",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "test -s docs/guides/wellman-reactor-read-only-gate.md",
+          "grep -q 'HOLD' docs/guides/wellman-reactor-read-only-gate.md"
+        ],
+        "evidence": "Guide exists, is non-empty, and documents HOLD/UNKNOWN boundaries."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "grep -q 'wellman-reactor-read-only-gate.md' docs/README.md"
+        ],
+        "evidence": "docs/README.md links the new guide."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "GOV-PASS (0 errors, 0 warnings)."
+      }
+    ]
+  }
+}
