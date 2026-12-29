@@ -1,0 +1,89 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-031",
+  "summary": "Add Atlas r6.57 session continuity and shared artifact registry guide",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-031/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/guides/session-continuity-and-artifact-registry.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "b82e36a6fd0637125e11b6b936771e75327a3e6a",
+    "targetBranch": "main",
+    "outcome": "Publish read-only Atlas r6.57 guide docs/guides/session-continuity-and-artifact-registry.md documenting signed metadata session continuity (PT3M/PT6M) and InterSystem shared artifact projections, linked from docs/README.md.",
+    "nonGoals": [
+      "No runtime code changes, no new scheduler/daemon, no raw session scraping, no automatic lease release/takeover, and no execution or acceptance authority grant."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow the existing docs/guides/ layout established by cotutorial-bottleneck-report.md and link the new guide from docs/README.md.",
+      "components": [
+        {
+          "name": "session-continuity-and-registry-guide",
+          "paths": [
+            "docs/guides/session-continuity-and-artifact-registry.md",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "test -s docs/guides/session-continuity-and-artifact-registry.md",
+          "grep -q 'evaluate_session_continuity' docs/guides/session-continuity-and-artifact-registry.md",
+          "grep -q 'HOLD' docs/guides/session-continuity-and-artifact-registry.md"
+        ],
+        "evidence": "Guide exists, references evaluate_session_continuity, and documents HOLD/UNKNOWN boundaries."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "grep -q 'session-continuity-and-artifact-registry.md' docs/README.md"
+        ],
+        "evidence": "docs/README.md links the new guide."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "GOV-PASS (0 errors)."
+      }
+    ]
+  }
+}
