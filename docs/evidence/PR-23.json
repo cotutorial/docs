@@ -1,0 +1,28 @@
+{
+  "schema": "wellmanifest.urg/criterion-evidence-record/v1alpha1",
+  "task_ref": "cotutorial/docs/ct-01",
+  "repository": "cotutorial/docs",
+  "pr_number": 23,
+  "pr_url": "https://github.com/cotutorial/docs/pull/23",
+  "head_sha": "8ed310a12fd5f2d19178598c4d6bc6aa9b62ce19",
+  "merge_commit": "db76f732484723eee8eb7318af790bd7c5e0974a",
+  "review_id": "PRR_kwDOK1rlN88AAAABgxJ5mw",
+  "fixture_files": {
+    "docs/runbooks/oql-cotutorial-uribus.md": "efbd1829b8c7b1f23261e0a84c1d1a12fa9a214f867fb2f22f49fd5658e0b6fb"
+  },
+  "evidence_records": [
+    {
+      "criterion_id": "cotutorial/docs/ct-01#primary:fb6d132c844b7cd6",
+      "criterion_version": 1,
+      "criterion_sha256": "fb6d132c844b7cd6aa56c2215b6b0c5b0ba99ed553e0e6088d6b39b262c571fb",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/cotutorial/docs/pull/23@db76f732484723eee8eb7318af790bd7c5e0974a",
+      "observed_at": "2026-12-24T09:17:21Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  ]
+}
