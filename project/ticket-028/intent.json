@@ -1,0 +1,87 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-028",
+  "summary": "Add read-only Exchange-Bridge CoTutorial scenario binding merged DockURI URIs",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-028/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/guides/exchange-bridge-read-only-scenario.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "88b58dfae3796ff235d06b89f09efe5901a213e4",
+    "targetBranch": "main",
+    "outcome": "Publish read-only synthetic Exchange-Bridge CoTutorial scenario guide docs/guides/exchange-bridge-read-only-scenario.md binding merged DockURI URIs and documenting explicit UNKNOWN, stale-wheel, and HOLD gaps, linked from docs/README.md.",
+    "nonGoals": [
+      "No runtime code changes, no public endpoint exposure, no automatic ticket import, and no execution authority grant."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow the existing docs/guides/ layout used by cli-and-auth.md and scope-ecosystem-r5-2-delivery-report.md and link the new guide from docs/README.md.",
+      "components": [
+        {
+          "name": "exchange-bridge-scenario-guide",
+          "paths": [
+            "docs/guides/exchange-bridge-read-only-scenario.md",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "test -s docs/guides/exchange-bridge-read-only-scenario.md"
+        ],
+        "evidence": "docs/guides/exchange-bridge-read-only-scenario.md"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "grep -q 'HOLD' docs/guides/exchange-bridge-read-only-scenario.md"
+        ],
+        "evidence": "docs/guides/exchange-bridge-read-only-scenario.md"
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "docs/README.md"
+      }
+    ]
+  }
+}
