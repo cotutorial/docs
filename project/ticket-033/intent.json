@@ -1,0 +1,91 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-033",
+  "summary": "Add Atlas r6.57 Markdown artifact hierarchy and lead-time cohort guide",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-033/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/guides/markdown-artifacts-and-lead-time-cohort.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "2d83de6fedad7b27544bca4a1ea0fc17c5d6fbdf",
+    "targetBranch": "main",
+    "outcome": "Publish read-only Atlas r6.57 guide docs/guides/markdown-artifacts-and-lead-time-cohort.md documenting registered DockURI URIs, fail-closed HOLD invariants, and cotutorial decision/operation workflow, linked from docs/README.md.",
+    "nonGoals": [
+      "No runtime code changes, no new scheduler/daemon, no script execution from Markdown, and no execution or acceptance authority grant."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow the existing docs/guides/ layout established by session-continuity-and-artifact-registry.md and link the new guide from docs/README.md.",
+      "components": [
+        {
+          "name": "markdown-artifacts-and-lead-time-guide",
+          "paths": [
+            "docs/guides/markdown-artifacts-and-lead-time-cohort.md",
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "test -s docs/guides/markdown-artifacts-and-lead-time-cohort.md",
+          "grep -q 'index-markdown-artifacts' docs/guides/markdown-artifacts-and-lead-time-cohort.md",
+          "grep -q 'evaluate-lead-time-cohort' docs/guides/markdown-artifacts-and-lead-time-cohort.md",
+          "grep -q 'validate-markdown-artifact-receipt' docs/guides/markdown-artifacts-and-lead-time-cohort.md"
+        ],
+        "evidence": "Guide exists and documents all Atlas r6.57 DockURI URIs and HOLD invariants."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "grep -q 'markdown-artifacts-and-lead-time-cohort.md' docs/README.md"
+        ],
+        "evidence": "docs/README.md links the new guide."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "wellman check",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "0 wellman errors and GOV-PASS."
+      }
+    ]
+  }
+}

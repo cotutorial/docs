@@ -16,6 +16,7 @@
 - [Guide: Wellman–Reactor Read-Only Acceptance Gate (Atlas r6.55)](guides/wellman-reactor-read-only-gate.md)
 - [Guide: CoTutorial Read-Only Bottleneck & Throughput Report (Atlas r6.56)](guides/cotutorial-bottleneck-report.md)
 - [Guide: Session Continuity & InterSystem Shared Artifact Registry (Atlas r6.57)](guides/session-continuity-and-artifact-registry.md)
+- [Guide: Markdown Artifact Hierarchy & Same-Cohort Lead-Time Readback (Atlas r6.57)](guides/markdown-artifacts-and-lead-time-cohort.md)
 - [Runbook: Installing willman-integration GitHub App & Lockerless Storage](runbooks/github-app-willman-integration.md)
 - [Runbook: Plesk (prototypowanie.pl) DNS & Let's Encrypt Cutover](runbooks/plesk-dns-tls-cutover.md)
 - [API Reference (api.cotutorial.com)](api/reference.md)
